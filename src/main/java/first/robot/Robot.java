@@ -4,6 +4,7 @@
 
 package first.robot;
 
+import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedOpModeRobot;
 import org.littletonrobotics.junction.Logger;
@@ -19,6 +20,9 @@ import first.robot.constants.RobotConstants.Mode;
 import first.robot.mechanisms.ExampleMechanism;
 
 public class Robot extends LoggedOpModeRobot {
+    @AutoLogOutput(key = "Scheduler")
+    private final Scheduler scheduler;
+
     final ExampleMechanism exampleMechanism;
     final CommandGamepad exampleController;
 
@@ -60,12 +64,14 @@ public class Robot extends LoggedOpModeRobot {
         Logger.start();
 
         // ALL NON-ADVANTAGEKIT CODE MUST BE UNDER THIS COMMENT
+        scheduler = Scheduler.getDefault();
+
         exampleMechanism = new ExampleMechanism();
         exampleController = new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
     }
 
     @Override
     public void robotPeriodic() {
-        Scheduler.getDefault().run();
+        scheduler.run();
     }
 }
