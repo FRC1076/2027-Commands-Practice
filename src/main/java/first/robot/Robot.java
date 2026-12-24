@@ -4,6 +4,8 @@
 
 package first.robot;
 
+import static org.wpilib.units.Units.Seconds;
+
 import org.littletonrobotics.junction.AutoLogOutput;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedOpModeRobot;
@@ -12,7 +14,9 @@ import org.littletonrobotics.junction.networktables.NT4Publisher;
 import org.littletonrobotics.junction.wpilog.WPILOGReader;
 import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command3.Scheduler;
+import org.wpilib.command3.Trigger;
 import org.wpilib.command3.button.CommandGamepad;
+import org.wpilib.framework.RobotBase;
 
 import first.robot.constants.DriverConstants;
 import first.robot.constants.RobotConstants;
@@ -68,6 +72,8 @@ public class Robot extends LoggedOpModeRobot {
 
         exampleMechanism = new ExampleMechanism();
         exampleController = new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
+
+        new Trigger(() -> RobotBase.isEnabled()).debounce(Seconds.of(1)).whileTrue(exampleMechanism.exampleCommand());
     }
 
     @Override

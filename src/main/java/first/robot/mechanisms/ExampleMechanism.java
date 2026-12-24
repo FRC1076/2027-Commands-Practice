@@ -4,6 +4,7 @@
 
 package first.robot.mechanisms;
 
+import org.littletonrobotics.junction.Logger;
 import org.wpilib.command3.Command;
 import org.wpilib.command3.Mechanism;
 import org.wpilib.command3.Trigger;
@@ -25,7 +26,7 @@ public class ExampleMechanism implements Mechanism {
             int runCount = 0;
             while (true) {
                 runCount++;
-                System.out.println("Example command run #" + runCount);
+                Logger.recordOutput("Example Command Run #", runCount);
                 coroutine.yield();
             }
             })
