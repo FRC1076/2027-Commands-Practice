@@ -2,6 +2,7 @@ plugins {
     id "java"
     id "application"
     id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
+    id "com.peterabeles.gversion" version "1.11.0"
 }
 
 java {
@@ -75,6 +76,10 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // AdvantageKit dependencies
+    def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
+    annotationProcessor "org.littletonrobotics.akit:akit-processor:$akitJson.version"
 }
 
 test {
@@ -102,3 +107,29 @@ jar {
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
 }
+
+// AdvantageKit tasks
+task(replayWatch, type: JavaExec) {
+    mainClass = "org.littletonrobotics.junction.ReplayWatch"
+    classpath = sourceSets.main.runtimeClasspath
+}
+
+run {
+    standardInput = System.in
+}
+
+// Create Version File
+tasks.named("compileJava") {
+    dependsOn(tasks.named("createVersionFile"))
+}
+
+gversion {
+    srcDir       = "src/main/java/"
+    classPackage = "first.robot"
+    className    = "BuildConstants"
+    dateFormat   = "yyyy-MM-dd HH:mm:ss z"
+    timeZone     = "America/New_York" // Use preferred time zone
+    indent       = "    "
+}
+
+compileJava.options.encoding = 'UTF-8'

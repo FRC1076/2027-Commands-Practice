@@ -4,18 +4,62 @@
 
 package first.robot;
 
+import org.littletonrobotics.junction.LogFileUtil;
+import org.littletonrobotics.junction.LoggedOpModeRobot;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGReader;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 import org.wpilib.command3.Scheduler;
 import org.wpilib.command3.button.CommandGamepad;
-import org.wpilib.framework.OpModeRobot;
+
 import first.robot.constants.DriverConstants;
+import first.robot.constants.RobotConstants;
+import first.robot.constants.RobotConstants.Mode;
 import first.robot.mechanisms.ExampleMechanism;
 
-public class Robot extends OpModeRobot {
+public class Robot extends LoggedOpModeRobot {
     final ExampleMechanism exampleMechanism = new ExampleMechanism();
     final CommandGamepad exampleController =
         new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
 
-    public Robot() {}
+    public Robot() {
+        // Record metadata
+        Logger.recordMetadata("ProjectName", BuildConstants.MAVEN_NAME);
+        Logger.recordMetadata("BuildDate", BuildConstants.BUILD_DATE);
+        Logger.recordMetadata("GitSHA", BuildConstants.GIT_SHA);
+        Logger.recordMetadata("GitDate", BuildConstants.GIT_DATE);
+        Logger.recordMetadata("GitBranch", BuildConstants.GIT_BRANCH);
+        Logger.recordMetadata(
+            "GitDirty",
+            switch (BuildConstants.DIRTY) {
+                case 0 -> "All changes committed";
+                case 1 -> "Uncommitted changes";
+                default -> "Unknown";
+            }
+        );
+
+        // Set up data receivers & replay source
+        if (RobotConstants.currentMode == Mode.REAL) {
+            // Running on a real robot, log to a USB stick ("/U/logs")
+            Logger.addDataReceiver(new WPILOGWriter());
+            Logger.addDataReceiver(new NT4Publisher());
+            Logger.setVendorLogDirectory("/home/systemcore/logs/");
+        } else if (RobotConstants.currentMode == Mode.SIM) {
+            // Running a physics simulator, log to NT
+            Logger.addDataReceiver(new NT4Publisher());
+        } else if (RobotConstants.currentMode == Mode.REPLAY) {
+            // Replaying a log, set up replay source
+            setUseTiming(false); // Run as fast as possible
+            String logPath = LogFileUtil.findReplayLog();
+            Logger.setReplaySource(new WPILOGReader(logPath));
+            Logger.addDataReceiver(
+                new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")).withNoCompression());
+        }
+
+        // Start AdvantageKit logger
+        Logger.start();
+    }
 
     @Override
     public void robotPeriodic() {
