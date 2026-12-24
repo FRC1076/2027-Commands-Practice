@@ -19,9 +19,8 @@ import first.robot.constants.RobotConstants.Mode;
 import first.robot.mechanisms.ExampleMechanism;
 
 public class Robot extends LoggedOpModeRobot {
-    final ExampleMechanism exampleMechanism = new ExampleMechanism();
-    final CommandGamepad exampleController =
-        new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
+    final ExampleMechanism exampleMechanism;
+    final CommandGamepad exampleController;
 
     public Robot() {
         // Record metadata
@@ -59,6 +58,10 @@ public class Robot extends LoggedOpModeRobot {
 
         // Start AdvantageKit logger
         Logger.start();
+
+        // ALL NON-ADVANTAGEKIT CODE MUST BE UNDER THIS COMMENT
+        exampleMechanism = new ExampleMechanism();
+        exampleController = new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
     }
 
     @Override
