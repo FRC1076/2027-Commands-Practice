@@ -18,6 +18,8 @@ import org.wpilib.command3.Trigger;
 import org.wpilib.command3.button.CommandGamepad;
 import org.wpilib.framework.RobotBase;
 
+import com.ctre.phoenix6.SignalLogger;
+
 import first.robot.constants.DriverConstants;
 import first.robot.constants.RobotConstants;
 import first.robot.constants.RobotConstants.Mode;
@@ -64,10 +66,23 @@ public class Robot extends LoggedOpModeRobot {
                 new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim")).withNoCompression());
         }
 
+        // Enable vendor log capturing from a temporary staging directory
+        // We recommend staging vendor logs on the internal storage even
+        // when using a USB drive (vendor logs do not persist after capture)
+        Logger.setVendorLogDirectory(RobotConstants.kVendorLoggingPath);
+
         // Start AdvantageKit logger
         Logger.start();
+        
+        // CTRE Logging
+        SignalLogger.setPath(RobotConstants.kVendorLoggingPath);
+        if (RobotConstants.kEnableSignalLogger) {
+            SignalLogger.start();
+        } else {
+            SignalLogger.enableAutoLogging(false);
+        }
 
-        // ALL NON-ADVANTAGEKIT CODE MUST BE UNDER THIS COMMENT
+        // START OF REGULAR ROBOT CODE
         scheduler = Scheduler.getDefault();
 
         exampleMechanism = new ExampleMechanism();

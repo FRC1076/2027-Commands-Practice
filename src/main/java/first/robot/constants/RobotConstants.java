@@ -11,4 +11,7 @@ public class RobotConstants {
         SIM,
         REPLAY
     }
+
+    public static final String kVendorLoggingPath = "/home/systemcore/logs/";
+    public static final boolean kEnableSignalLogger = true;
 }
