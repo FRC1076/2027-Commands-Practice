@@ -76,11 +76,7 @@ public class Robot extends LoggedOpModeRobot {
         
         // CTRE Logging
         SignalLogger.setPath(RobotConstants.kVendorLoggingPath);
-        if (RobotConstants.kEnableSignalLogger) {
-            SignalLogger.start();
-        } else {
-            SignalLogger.enableAutoLogging(false);
-        }
+        SignalLogger.enableAutoLogging(RobotConstants.kEnableSignalLogger);
 
         // START OF REGULAR ROBOT CODE
         scheduler = Scheduler.getDefault();
