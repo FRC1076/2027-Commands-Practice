@@ -20,8 +20,8 @@ import org.wpilib.framework.RobotBase;
 
 import com.ctre.phoenix6.SignalLogger;
 
-import first.robot.constants.DriverConstants;
 import first.robot.constants.RobotConstants;
+import first.robot.constants.RobotConstants.ControllerConstants;
 import first.robot.constants.RobotConstants.Mode;
 import first.robot.mechanisms.ExampleMechanism;
 
@@ -82,7 +82,7 @@ public class Robot extends LoggedOpModeRobot {
         scheduler = Scheduler.getDefault();
 
         exampleMechanism = new ExampleMechanism();
-        exampleController = new CommandGamepad(DriverConstants.DRIVER_CONTROLLER_PORT);
+        exampleController = new CommandGamepad(ControllerConstants.kDriverControllerPort);
 
         new Trigger(() -> RobotBase.isEnabled()).debounce(Seconds.of(1)).whileTrue(exampleMechanism.exampleCommand());
     }
