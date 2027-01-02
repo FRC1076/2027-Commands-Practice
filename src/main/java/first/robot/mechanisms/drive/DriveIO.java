@@ -13,6 +13,9 @@ import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
 
 import com.ctre.phoenix6.swerve.SwerveDrivetrain.SwerveDriveState;
+
+import first.robot.constants.DriveConstants;
+
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
 public interface DriveIO {
@@ -40,8 +43,8 @@ public interface DriveIO {
             this.OdometryPeriod = stateIn.OdometryPeriod;
         }
 
-        public DriveIOInputs(int numModules) {
-            super(numModules);
+        public DriveIOInputs() {
+            super(DriveConstants.kNumModules);
         }
     }
 

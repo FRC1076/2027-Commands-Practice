@@ -8,6 +8,7 @@ import org.wpilib.units.Units;
 
 public class DriveConstants {
     public static final int kOdometryUpdateFrequency = 250;
+    public static final int kNumModules = 4;
 
     public static class DriverControlConstants {
         public static final double singleClutchTranslationFactor = 0.75;
